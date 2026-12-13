@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>хялбар.mn — Нэг дороос</title>
+<style>
+:root{--bg:#0b0b0d;--panel:#171719;--gold:#e0bd68;--muted:#b8b5ad;--line:#34312a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f7f4ed;font:16px/1.5 system-ui,Arial}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px max(5vw,18px);border-bottom:1px solid var(--line);position:sticky;top:0;background:#0b0b0df2;backdrop-filter:blur(8px)}
+.logo{font-weight:900;font-size:25px;color:var(--gold);text-decoration:none}nav{display:flex;gap:18px}nav a{color:#eee;text-decoration:none;font-size:14px}
+main{max-width:1100px;margin:auto;padding:35px 18px 60px}.hero{text-align:center;padding:45px 0 32px}h1{font-size:clamp(34px,6vw,58px);line-height:1.1;margin:0}.gold{color:var(--gold)}.muted{color:var(--muted)}
+.search{display:flex;gap:9px;max-width:650px;margin:25px auto}input,select{background:#171719;border:1px solid #555;color:white;padding:14px;border-radius:9px;min-width:0}input{flex:1}
+button,.btn{background:var(--gold);color:#16120a;border:0;border-radius:9px;padding:13px 18px;font-weight:800;cursor:pointer}
+h2{margin:35px 0 15px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}.card h3{color:var(--gold);margin:7px 0}.card p{color:var(--muted);margin:5px 0 12px}.emoji{font-size:27px}
+.pill{display:inline-block;border:1px solid #65532b;color:var(--gold);border-radius:30px;padding:4px 10px;font-size:12px}
+.tiers .price{font-size:27px;color:var(--gold);font-weight:900}.tiers button{width:100%;margin-top:8px}
+.notice{margin-top:22px;padding:15px;border:1px solid #6b5729;border-radius:10px;color:#dfd0a8}
+footer{text-align:center;padding:25px;color:#898989;border-top:1px solid var(--line)}
+.hidden{display:none}
+@media(max-width:650px){nav{gap:9px}nav a{font-size:12px}.search{flex-direction:column}}
+</style></head>
+<body>
+<header><a class="logo" href="#">хялбар.mn</a><nav><a href="#categories">Ангилал</a><a href="#membership">Гишүүнчлэл</a><a href="#about">Тухай</a></nav></header>
+<main>
+<section class="hero"><span class="pill">МОНГОЛЫН НЭГДСЭН МЭДЭЭЛЛИЙН ПЛАТФОРМ</span>
+<h1 style="margin-top:18px">Хэрэгтэй бүх зүйл<br><span class="gold">нэг дороос.</span></h1>
+<p class="muted">Ажил, автомашин, сургалт, бизнес, хямдрал, үл хөдлөх хөрөнгө.</p>
+<div class="search"><input id="q" placeholder="Ангилал хайх..." aria-label="Хайх"><button onclick="searchCards()">Хайх</button><button onclick="resetSearch()" style="background:#39352b;color:#fff">Бүгд</button></div>
+</section>
+<section id="categories"><h2>Ангиллууд</h2><div class="grid" id="cards">
+<article class="card" data-words="ажил ажлын байр job"><div class="emoji">💼</div><h3>Ажлын байр</h3><p>Ажлын зар, боломжууд</p><span class="pill">Ажил</span></article>
+<article class="card" data-words="машин автомашин сэлбэг авто"><div class="emoji">🚗</div><h3>Автомашин, сэлбэг</h3><p>Машин болон сэлбэгийн мэдээлэл</p><span class="pill">Авто</span></article>
+<article class="card" data-words="сургалт боловсрол хичээл"><div class="emoji">🎓</div><h3>Сургалт</h3><p>Сургалт, ур чадварын мэдээлэл</p><span class="pill">Боловсрол</span></article>
+<article class="card" data-words="бизнес үйлчилгээ компани"><div class="emoji">🏢</div><h3>Бизнес</h3><p>Бизнес, үйлчилгээний мэдээлэл</p><span class="pill">Үйлчилгээ</span></article>
+<article class="card" data-words="хямдрал урамшуулал купон"><div class="emoji">🏷️</div><h3>Хямдрал</h3><p>Урамшуулал, хямдралын мэдээлэл</p><span class="pill">Урамшуулал</span></article>
+<article class="card" data-words="үл хөдлөх байр орон сууц түрээс газар"><div class="emoji">🏠</div><h3>Үл хөдлөх хөрөнгө</h3><p>Орон сууц, түрээс, худалдаа</p><span class="pill">Үл хөдлөх</span></article>
+</div><p id="empty" class="muted hidden">Илэрц олдсонгүй. Өөр үгээр хайгаарай.</p></section>
+<section id="membership"><h2>Гишүүнчлэлийн багц</h2><div class="grid tiers">
+<div class="card"><h3>Үнэгүй</h3><div class="price">0₮</div><p>Нээлттэй мэдээлэл үзэх</p><button onclick="alert('Гишүүнчлэлийн бүртгэл одоогоор холбогдоогүй байна.')">Сонгох</button></div>
+<div class="card"><h3>Premium</h3><div class="price">5,000₮</div><p>Сарын жишиг үнэ</p><button onclick="alert('Төлбөрийн систем холбогдоогүй тул одоогоор төлбөр авахгүй.')">Сонгох</button></div>
+<div class="card"><h3>VIP</h3><div class="price">10,000₮</div><p>Сарын жишиг үнэ</p><button onclick="alert('Төлбөрийн систем холбогдоогүй тул одоогоор төлбөр авахгүй.')">Сонгох</button></div>
+</div></section>
+<section id="about"><h2>Бидний тухай</h2><div class="card"><p>хялбар.mn нь Монгол хэрэглэгчдэд хэрэгтэй зар, үйлчилгээ, мэдээллийг нэг дороос олох платформын загвар юм.</p></div>
+<div class="notice"><b>Анхаар:</b> Ангиллын хайлт ажиллана. Харин хэрэглэгчийн бүртгэл, нэвтрэх, зар нэмэх, админ удирдлага болон бодит төлбөрийн систем одоогоор холбогдоогүй. Эдгээрийг аюулгүй ажиллуулахын тулд сервер, өгөгдлийн сан, төлбөрийн үйлчилгээний тохиргоо шаардлагатай.</div></section>
+</main><footer>© 2026 хялбар.mn · Танилцуулгын хувилбар</footer>
+<script>
+function searchCards(){const q=document.getElementById('q').value.trim().toLowerCase();let n=0;document.querySelectorAll('#cards .card').forEach(c=>{const ok=!q||(c.innerText+' '+c.dataset.words).toLowerCase().includes(q);c.classList.toggle('hidden',!ok);if(ok)n++});document.getElementById('empty').classList.toggle('hidden',n>0)}
+function resetSearch(){document.getElementById('q').value='';searchCards()}
+document.getElementById('q').addEventListener('keydown',e=>{if(e.key==='Enter')searchCards()});
+</script></body></html>
